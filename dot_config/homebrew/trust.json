@@ -1,0 +1,12 @@
+{
+  "trustedtaps": [
+    "artifacthub/cmd",
+    "dart-lang/dart",
+    "hashicorp/tap",
+    "projectbluefin/tap",
+    "sass/sass",
+    "sourcemeta/apps",
+    "terraform-linters/tap",
+    "ublue-os/tap"
+  ]
+}

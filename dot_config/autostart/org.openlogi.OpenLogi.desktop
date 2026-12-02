@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=OpenLogi Agent
+Exec=flatpak run --command=openlogi-agent org.openlogi.OpenLogi
+Icon=org.openlogi.OpenLogi
+Terminal=false
+Categories=Utility;
+X-GNOME-Autostart-enabled=true

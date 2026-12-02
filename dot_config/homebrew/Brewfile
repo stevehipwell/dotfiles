@@ -1,0 +1,120 @@
+# Taps
+tap "artifacthub/cmd", trusted: true
+tap "dart-lang/dart", trusted: true
+tap "hashicorp/tap", trusted: true
+tap "projectbluefin/tap", trusted: true
+tap "sass/sass", trusted: true
+tap "sourcemeta/apps", trusted: true
+tap "terraform-linters/tap", trusted: true
+tap "ublue-os/tap", trusted: true
+
+# Shell & terminal UX
+brew "atuin"
+brew "bat"
+brew "btop"
+brew "direnv"
+brew "duf"
+brew "dust"
+brew "dysk"
+brew "eza"
+brew "fd"
+brew "fzf"
+brew "glow"
+brew "ripgrep"
+brew "starship"
+brew "tealdeer"
+brew "tmux"
+brew "trash-cli"
+brew "zoxide"
+brew "zsh"
+
+# Version control & dotfiles
+brew "chezmoi"
+brew "difftastic"
+brew "gh"
+brew "git-delta"
+brew "gitsign"
+brew "jj"
+brew "mergiraf"
+
+# Editors, languages, build & docs
+brew "biome"
+brew "editorconfig"
+brew "go"
+brew "gomplate"
+brew "goreleaser"
+brew "helix"
+brew "hugo"
+brew "just"
+brew "just-lsp"
+brew "marksman"
+brew "mdq"
+brew "mise"
+brew "node"
+brew "rumdl"
+brew "sass/sass/sass"
+brew "shellcheck"
+brew "shfmt"
+brew "tombi"
+brew "yamlfmt"
+brew "yq"
+
+# Go
+brew "go"
+brew "golangci-lint"
+brew "gopls"
+brew "delve"
+
+# Kubernetes, containers & supply-chain security
+brew "ah"
+brew "bom"
+brew "buf"
+brew "conftest"
+brew "cosign"
+brew "crane"
+brew "dyff"
+brew "grype"
+brew "helm"
+brew "helm-docs"
+brew "helm-ls"
+brew "k9s"
+brew "kind"
+brew "kubebuilder"
+brew "kubeconform"
+brew "kubectx"
+brew "kubernetes-cli"
+brew "kustomize"
+brew "nerdctl"
+brew "oras"
+brew "slirp4netns"
+brew "syft"
+
+# System, networking, backup & security keys
+brew "bind"
+brew "procs"
+brew "rclone"
+brew "restic"
+brew "smartmontools"
+brew "squashfs"
+brew "tcpdump"
+brew "ykman"
+
+# CLIs
+cask "antigravity-cli"
+cask "copilot-cli"
+cask "jsonschema"
+brew "hashicorp/tap/terraform"
+brew "opentofu"
+cask "tflint"
+
+# Desktop Casks, Fonts & GUI Flatpaks (skipped in WSL2)
+if OS.linux? && !File.exist?("/proc/sys/fs/binfmt_misc/WSLInterop")
+  cask "projectbluefin/tap/bluefin-report"
+  cask "projectbluefin/tap/chairlift"
+  cask "ublue-os/tap/framework-tool"
+  cask "ublue-os/tap/framework-wallpapers"
+  cask "zed"
+
+  cask "font-fira-code-nerd-font"
+  cask "font-jetbrains-mono-nerd-font"
+end

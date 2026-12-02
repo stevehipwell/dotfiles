@@ -1,0 +1,4 @@
+# shellcheck shell=bash
+
+[[ -r /etc/profile ]] && source /etc/profile
+[[ -f "${HOME}/.bashrc" ]] && source "${HOME}/.bashrc"

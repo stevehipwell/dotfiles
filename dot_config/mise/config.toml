@@ -1,0 +1,8 @@
+[settings]
+disable_tools = ["node"]
+experimental = true
+tool_update.global_auto = true
+
+[tools]
+"go:github.com/nametake/golangci-lint-langserver" = "latest"
+"github:FredrikBakken/actdocs-rs" = "latest"

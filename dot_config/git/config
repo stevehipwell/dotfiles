@@ -1,0 +1,95 @@
+[user]
+  name = Steve Hipwell
+  email = steve.hipwell@gmail.com
+  signingkey = ~/.ssh/id_ed25519.pub
+[core]
+  ignorecase = false
+  autocrlf = input
+  excludesfile = ~/.gitignore
+  untrackedCache = true
+  pager = delta
+[delta]
+  line-numbers = true
+  navigate = true
+  hyperlinks = true
+  pager = less --no-init --quit-if-one-screen --quit-at-eof --raw-control-chars
+[interactive]
+  diffFilter = delta --color-only
+[column]
+  ui = auto
+[gpg]
+  format = ssh
+[status]
+  showStash = true
+[log]
+  date = iso
+[blame]
+  coloring = highlightRecent
+[diff]
+  algorithm = histogram
+  colorMoved = plain
+  mnemonicPrefix = true
+  renames = true
+  tool = difftastic
+[difftool]
+  prompt = false
+[difftool "difftastic"]
+  cmd = difft --tab-width 2 --display side-by-side "$LOCAL" "$REMOTE"
+[merge]
+  ff = only
+  conflictStyle = zdiff3
+[merge "mergiraf"]
+  name = mergiraf
+  driver = mergiraf merge --git "%O" "%A" "%B" -s "%S" -x "%X" -y "%Y" -p "%P" -l "%L"
+[mergetool]
+  trustExitCode = true
+[protocol]
+  version = 2
+[init]
+  defaultBranch = main
+[commit]
+  verbose = true
+  gpgsign = true
+[transfer]
+  fsckObjects = true
+[receive]
+  fsckObjects = true
+[fetch]
+  prune = true
+  pruneTags = true
+  all = false
+  fsckObjects = true
+[pull]
+  rebase = true
+[push]
+  default = simple
+  autoSetupRemote = true
+  followTags = true
+[checkout]
+  defaultRemote = origin
+[rebase]
+  autoSquash = true
+  autoStash = true
+  updateRefs = true
+[rerere]
+  enabled = true
+  autoupdate = true
+[branch]
+  sort = -committerdate
+[tag]
+  sort = -version:refname
+[help]
+  autocorrect = prompt
+[alias]
+  st = status -sb
+  ll = log --oneline
+  last = log -1 HEAD --stat
+  hist = log --graph --abbrev-commit --decorate --date=short \
+    --format=format:'%C(bold cyan)%h%C(reset) %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)%an%C(reset) %C(bold yellow)%d%C(reset)' \
+    --branches --remotes --tags
+  difft = difftool
+  showt = "!f(){ git difftool \"${1:-HEAD}~1\" \"${1:-HEAD}\"; }; f"
+  sha = rev-parse HEAD
+  fixupsha = log -n 1 --format=%H --invert-grep --grep='^fixup! ' HEAD
+  fixup = "!f(){ git commit --fixup=\"$(git fixupsha)\" \"$@\"; }; f"
+  tagp = "!f(){ git tag \"$1\" && git push origin \"$1\"; }; f"

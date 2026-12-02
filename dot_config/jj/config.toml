@@ -1,0 +1,112 @@
+[user]
+name = "Steve Hipwell"
+email = "steve.hipwell@gmail.com"
+
+[signing]
+behavior = "own"
+backend = "ssh"
+key = "~/.ssh/id_ed25519.pub"
+
+[templates]
+commit_trailers = """
+format_signed_off_by_trailer(self)"""
+git_push_bookmark = "\"stevehipwell/\" ++ change_id.short()"
+
+[ui]
+merge-editor = "mergiraf"
+pager = ["less", "--no-init", "--quit-if-one-screen", "--quit-at-eof", "--raw-control-chars"]
+
+[git]
+colocate = true
+
+[merge-tools.difft]
+program = "difft"
+diff-args = ["--color=always", "$left", "$right"]
+
+[[--scope]]
+--when.commands = ["diff", "show"]
+
+[--scope.ui]
+diff-formatter = ":git"
+pager = "delta"
+
+[revset-aliases]
+# Mark default branches on both origin and upstream immutable (built-in trunk() only picks one via latest())
+"immutable_heads()" = "builtin_immutable_heads() | remote_bookmarks(exact:\"main\" | exact:\"master\" | exact:\"trunk\", exact:\"origin\" | exact:\"upstream\")| remote_bookmarks(exact:\"gh-pages\")"
+
+# The active non-empty commit
+"tip()" = "coalesce(@ ~ empty(), @-)"
+
+[aliases]
+# Structural AST diffs via Difftastic on demand
+difft = ["diff", "--tool", "difft"]
+showt = ["show", "--tool", "difft"]
+
+# Seal working-copy changes as a "fixup! <subject>" commit targeting @- (or a given revset)
+fixup = [
+  "util",
+  "exec",
+  "--",
+  "sh",
+  "-c",
+  "set -e; [ -z \"$(jj log -r '@ & empty()' --no-graph -T commit_id)\" ] || { echo 'Working copy is empty' >&2; exit 1; }; target=\"${1:-@-}\"; subj=$(jj log -r \"$target\" --no-graph -T 'description.first_line()'); [ -n \"$subj\" ] || { echo 'Target commit has no description' >&2; exit 1; }; while [ \"${subj#fixup! }\" != \"$subj\" ]; do subj=\"${subj#fixup! }\"; done; jj commit -m \"fixup! $subj\"",
+  "",
+]
+
+# Rebase all mutable stacks not already on trunk() onto trunk(), abandoning commits that become empty
+restack = [
+  "rebase",
+  "--source",
+  "roots(mutable() ~ trunk()::)",
+  "--destination",
+  "trunk()",
+  "--skip-emptied",
+]
+
+# Advance the nearest non-default ancestor bookmark to the current commit
+tug = [
+  "bookmark",
+  "move",
+  "--from",
+  "heads(::coalesce(@ ~ empty(), @-)- & bookmarks() ~ bookmarks(exact:\"main\" | exact:\"master\" | exact:\"trunk\") ~ trunk())",
+  "--to",
+  "coalesce(@ ~ empty(), @-)",
+]
+
+# Move (or create) a specific bookmark on the current commit
+advance = [
+  "bookmark",
+  "set",
+  "--revision",
+  "coalesce(@ ~ empty(), @-)",
+]
+
+# Create, track, and push a bookmark (explicit name via --named, or auto-generated via git_push_bookmark)
+publish = [
+  "util",
+  "exec",
+  "--",
+  "sh",
+  "-c",
+  "set -e; target='coalesce(@ ~ empty(), @-)'; if [ $# -gt 0 ] && [ \"${1#-}\" = \"$1\" ]; then name=\"$1\"; shift; jj git push --named \"$name=$target\" \"$@\"; else jj git push --change \"$target\" \"$@\"; fi",
+  "",
+]
+
+# Advance the nearest bookmark if needed and force-with-lease push the active commit
+republish = [
+  "util",
+  "exec",
+  "--",
+  "sh",
+  "-c",
+  "set -e; target='coalesce(@ ~ empty(), @-)'; [ -n \"$(jj log -r \"$target & bookmarks() ~ trunk()\" --no-graph -T bookmarks)\" ] || jj tug; jj git push --revisions \"$target\" \"$@\"",
+  "",
+]
+
+[remotes.origin]
+auto-track-bookmarks = "glob:\"*\""
+
+[remotes.upstream]
+auto-track-bookmarks = "main | master | glob:\"stevehipwell/*\""
+fetch-bookmarks = "main | master | glob:\"stevehipwell/*\""
+fetch-tags = "none"

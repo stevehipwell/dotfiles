@@ -1,0 +1,23 @@
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = off
+
+# shfmt rules (applies to *.sh, *.bash, *.zsh, and extensionless scripts)
+binary_next_line = true
+switch_case_indent = true
+space_redirects = true
+function_next_line = true
+
+[*zshrc,*zprofile,*.zsh]
+shell_variant = zsh
+
+[*bashrc,*bash_profile,*.bash]
+shell_variant = bash
+
+[*.md]
+trim_trailing_whitespace = false

@@ -1,0 +1,83 @@
+# shellcheck shell=bash
+
+# ==============================================================================
+# 1. Non-Interactive & Interactive Environment (Zed, Subshells, Login/UI)
+# ==============================================================================
+
+# Ensure /etc/profile.d/ runs on non-login interactive shells if /etc/bashrc didn't
+if [[ $- == *i* ]] && ! shopt -q login_shell && [[ -z "${__ETC_PROFILE_D_SOURCED:-}" && -d /etc/profile.d ]]; then
+  for profile in /etc/profile.d/*.sh; do
+    [[ -r "$profile" ]] && source "$profile"
+  done
+  unset profile
+  export __ETC_PROFILE_D_SOURCED=1
+fi
+
+# Homebrew Environment
+if [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
+
+# Shared Environment & Aliases
+[[ -f "${HOME}/.config/shell/env.sh" ]] && source "${HOME}/.config/shell/env.sh"
+[[ -f "${HOME}/.config/shell/aliases.sh" ]] && source "${HOME}/.config/shell/aliases.sh"
+
+# Mise Activation
+if command -v mise &>/dev/null; then
+  if [[ $- == *i* ]]; then
+    eval "$(mise activate bash)"
+  else
+    eval "$(mise activate bash --shims)"
+  fi
+fi
+
+# ==============================================================================
+# 2. Early Return for Non-Interactive Shells
+# ==============================================================================
+[[ $- != *i* ]] && return
+
+# ==============================================================================
+# 3. Interactive Only (Completions, Prompts, Terminal UI)
+# ==============================================================================
+
+# Shared Functions
+[[ -f "${HOME}/.config/shell/functions.sh" ]] && source "${HOME}/.config/shell/functions.sh"
+
+# Bash Completion (System + Homebrew)
+if [[ -f /usr/share/bash-completion/bash_completion ]]; then
+  source /usr/share/bash-completion/bash_completion
+elif [[ -f /home/linuxbrew/.linuxbrew/etc/profile.d/bash_completion.sh ]]; then
+  source /home/linuxbrew/.linuxbrew/etc/profile.d/bash_completion.sh
+fi
+
+if [[ -d /home/linuxbrew/.linuxbrew/etc/bash_completion.d ]]; then
+  for comp in /home/linuxbrew/.linuxbrew/etc/bash_completion.d/*; do
+    [[ -r "$comp" ]] && source "$comp"
+  done
+  unset comp
+fi
+
+# Starship Prompt
+if command -v starship &>/dev/null; then
+  eval "$(starship init bash)"
+fi
+
+# Zoxide Smart cd
+if command -v zoxide &>/dev/null; then
+  eval "$(zoxide init bash)"
+fi
+
+# Direnv
+if command -v direnv &>/dev/null; then
+  eval "$(direnv hook bash)"
+fi
+
+# Atuin Shell History
+if command -v atuin &>/dev/null; then
+  eval "$(atuin init bash)"
+fi
+
+# Ghostty Shell Integration
+if [[ -n "$GHOSTTY_RESOURCES_DIR" && -r "$GHOSTTY_RESOURCES_DIR/shell-integration/bash/ghostty-integration" ]]; then
+  source "$GHOSTTY_RESOURCES_DIR/shell-integration/bash/ghostty-integration"
+fi

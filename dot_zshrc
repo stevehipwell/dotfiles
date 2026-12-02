@@ -1,0 +1,141 @@
+# ==============================================================================
+# 1. Non-Interactive & Interactive Environment (Zed, Subshells, Login/UI)
+# ==============================================================================
+
+# Deduplicate PATH and FPATH automatically
+typeset -gU path PATH fpath FPATH
+
+# Homebrew Environment (prepends Homebrew bin/sbin cleanly across Dakota & WSL2)
+if [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
+
+# Set SHELL to Homebrew Zsh if present, otherwise system Zsh
+if [[ -x /home/linuxbrew/.linuxbrew/bin/zsh ]]; then
+  export SHELL="/home/linuxbrew/.linuxbrew/bin/zsh"
+elif [[ -x /usr/bin/zsh ]]; then
+  export SHELL="/usr/bin/zsh"
+fi
+
+# Shared Environment & Aliases
+[[ -f "${HOME}/.config/shell/env.sh" ]] && source "${HOME}/.config/shell/env.sh"
+[[ -f "${HOME}/.config/shell/aliases.sh" ]] && source "${HOME}/.config/shell/aliases.sh"
+
+# Mise Activation:
+# - Non-interactive shells (Zed language servers, subshells) get lightweight shims
+# - Interactive shells get full dynamic hook activation below
+if command -v mise &>/dev/null; then
+  if [[ $- == *i* ]]; then
+    eval "$(mise activate zsh)"
+  else
+    eval "$(mise activate zsh --shims)"
+  fi
+fi
+
+# ==============================================================================
+# 2. Early Return for Non-Interactive Shells
+# ==============================================================================
+[[ $- != *i* ]] && return
+
+# ==============================================================================
+# 3. Interactive Only (Completions, Prompts, Terminal UI)
+# ==============================================================================
+
+# Shared Functions
+[[ -f "${HOME}/.config/shell/functions.sh" ]] && source "${HOME}/.config/shell/functions.sh"
+
+# Reset any Prezto theme variable set by Dakota's /etc/zshrc
+unset ZSH_THEME
+
+# Register custom & Homebrew completion directories BEFORE compinit
+[[ -d "${HOME}/.config/zsh/completions" ]] && fpath=("${HOME}/.config/zsh/completions" $fpath)
+[[ -d /home/linuxbrew/.linuxbrew/share/zsh/site-functions ]] && fpath=(/home/linuxbrew/.linuxbrew/share/zsh/site-functions $fpath)
+
+# Initialize Zsh Completion System + Bash Compatibility Bridge
+# Note: /etc/zshrc runs an early compinit before Homebrew fpath is set;
+# re-running compinit here picks up all Homebrew site-functions into a clean dump.
+autoload -Uz compinit bashcompinit
+_zcompdump="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
+mkdir -p "${_zcompdump:h}"
+if [[ -n "$_zcompdump"(#qNmh-20) ]]; then
+  compinit -C -d "$_zcompdump"
+else
+  compinit -d "$_zcompdump"
+  touch "$_zcompdump"
+fi
+unset _zcompdump
+bashcompinit
+
+# Completion Styles (overrides Prezto defaults from /etc/zshrc)
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompcache"
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
+zstyle ':completion:*' completer _complete _correct _approximate _ignored
+zstyle ':completion:*' ignore-parents parent pwd ..
+
+# Generic & Lazy Completions (only for tools lacking Homebrew site-functions)
+compdef _gnu_generic zed hx
+
+_lazy_complete() {
+  local cmd="$1"
+  local subcmd="${2:-completion}"
+  if command -v "$cmd" &>/dev/null && (( ! $+functions[_${cmd}] )); then
+    eval "
+      _${cmd}() {
+        unfunction _${cmd}
+        eval \"\$(${cmd} ${subcmd} zsh 2>/dev/null)\"
+        _${cmd} \"\$@\"
+      }
+      compdef _${cmd} ${cmd}
+    "
+  fi
+}
+
+# Only register tools that do NOT already ship _<cmd> in Homebrew site-functions
+for tool in rustup tailscale; do
+  _lazy_complete "$tool" "completion"
+done
+unset tool
+
+# ------------------------------------------------------------------------------
+# Interactive Tool Hooks (Order matters: Starship -> Zoxide -> Direnv -> Atuin)
+# ------------------------------------------------------------------------------
+
+# Starship Prompt (replaces any duplicate precmd hook from /etc/zshrc)
+if command -v starship &>/dev/null; then
+  eval "$(starship init zsh)"
+fi
+
+# Zoxide Smart cd
+if command -v zoxide &>/dev/null; then
+  eval "$(zoxide init zsh)"
+fi
+
+# Direnv
+if command -v direnv &>/dev/null; then
+  eval "$(direnv hook zsh)"
+fi
+
+# Atuin Shell History (must load after keymap setup so Ctrl+R / Up bind cleanly)
+bindkey -e
+if command -v atuin &>/dev/null; then
+  eval "$(atuin init zsh)"
+fi
+
+# Ghostty Shell Integration (guard against double-sourcing when Ghostty auto-injects)
+if [[ -n "$GHOSTTY_RESOURCES_DIR" && -z "$GHOSTTY_SHELL_INTEGRATION_NO_SUDO" && -r "$GHOSTTY_RESOURCES_DIR/shell-integration/zsh/ghostty-integration" ]]; then
+  source "$GHOSTTY_RESOURCES_DIR/shell-integration/zsh/ghostty-integration"
+fi
+
+# ------------------------------------------------------------------------------
+# Keybindings & Navigation Fixes
+# ------------------------------------------------------------------------------
+bindkey "^[[H" beginning-of-line
+bindkey "^[[F" end-of-line
+bindkey "^[[3~" delete-char
+bindkey "^[b" backward-word
+bindkey "^[f" forward-word
+bindkey "^[[1;5D" backward-word
+bindkey "^[[1;5C" forward-word
+bindkey "^I" expand-or-complete

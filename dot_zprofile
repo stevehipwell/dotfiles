@@ -1,0 +1,6 @@
+# shellcheck shell=zsh
+
+# Source /etc/profile on Zsh login shells (Dakota's /etc/zsh/zprofile omits it)
+if [[ -r /etc/profile ]]; then
+  emulate ksh -c 'source /etc/profile'
+fi
