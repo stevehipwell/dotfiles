@@ -6,7 +6,7 @@ export XDG_DATA_HOME="${HOME}/.local/share"
 export XDG_STATE_HOME="${HOME}/.local/state"
 
 export EDITOR="hx"
-export VISUAL="zed --wait"
+export VISUAL="hx"
 export MANPAGER="sh -c 'col --no-backspaces --spaces | bat --language man -p'"
 
 # Ensure ~/.local/bin is ahead of system and Homebrew paths

@@ -14,7 +14,7 @@ max_line_length = off
 binary_next_line = true
 switch_case_indent = true
 space_redirects = true
-function_next_line = true
+function_next_line = false
 
 [*.md]
 trim_trailing_whitespace = false

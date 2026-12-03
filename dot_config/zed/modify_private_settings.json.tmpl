@@ -1,0 +1,171 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+jq --null-input --raw-input --raw-output --slurp --sort-keys --indent 2 --rawfile patch <(cat << 'EOF'
+{
+  "auto_install_extensions": {
+    "biome": true,
+    "codeowners": true,
+    "cue": true,
+    "catppuccin": true,
+    "catppuccin-icons": true,
+    "editorconfig": true,
+    "github-actions": true,
+    "golangci-lint": true,
+    "gotmpl": true,
+    "html": true,
+    "helm": true,
+    "just": true,
+    "marksman": true,
+    "opentofu": true,
+    "rumdl": true,
+    "tflint": true,
+    "toml": true,
+    "terraform": true,
+    "tombi": true,
+    "tsgo": true
+  },
+  "auto_update": false,
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_size": 15,
+  "cli_default_open_behavior": "existing_window",
+  "default_open_behavior": "new_window",
+  "icon_theme": "Catppuccin Latte Monochrome",
+  "file_types": {
+    "GitHub Actions": [".github/workflows/*.yml", ".github/workflows/*.yaml"],
+    "Helm": [
+      "helmfile.yaml",
+      "helmfile.yml",
+      "Chart.yaml",
+      "Chart.yml",
+      "Chart.lock",
+      "requirements.yaml",
+      "requirements.yml",
+      "**/templates/**/*.tpl",
+      "**/templates/**/*.yaml",
+      "**/templates/**/*.yml",
+      "**/helmfile.d/**/*.yaml",
+      "**/helmfile.d/**/*.yml"
+    ],
+    "OpenTofu": [],
+    "OpenTofu Vars": []
+  },
+  "format_on_save": "on",
+  "git_panel": {
+    "file_icons": true,
+    "tree_view": true
+  },
+  "languages": {
+    "Go": {
+      "formatter": {
+        "external": {
+          "command": "golangci-lint",
+          "arguments": ["fmt", "--stdin"]
+        }
+      },
+      "language_servers": ["...", "golangci-lint"]
+    },
+    "JSON": {
+      "formatter": { "language_server": { "name": "biome" } }
+    },
+    "JSONC": {
+      "formatter": { "language_server": { "name": "biome" } }
+    },
+    "Just": {
+      "tab_size": 2,
+      "format_on_save": "off",
+      "formatter": []
+    },
+    "Markdown": {
+      "formatter": {
+        "language_server": {
+          "name": "rumdl"
+        }
+      },
+      "format_on_save": "on"
+    },
+    "Shell Script": {
+      "formatter": "language_server"
+    },
+    "YAML": {
+      "formatter": {
+        "external": {
+          "command": "yamlfmt",
+          "arguments": ["-quiet", "-in"]
+        }
+      }
+    }
+  },
+  "lsp": {
+    "bash-language-server": {
+      "settings": {
+        "bashIde": {
+          "shellcheckPath": "shellcheck",
+          "shfmt": {
+            "path": "shfmt",
+            "ignoreEditorconfig": false
+          }
+        }
+      }
+    },
+    "golangci-lint": {
+      "initialization_options": {
+        "command": [
+          "golangci-lint",
+          "run",
+          "--output.json.path",
+          "stdout",
+          "--show-stats=false",
+          "--output.text.path="
+        ]
+      }
+    },
+    "helm": {
+      "settings": {
+        "helm-ls": {
+          "logLevel": "info",
+          "yamlls": {
+            "enabled": true
+          }
+        }
+      }
+    },
+    "terraform-ls": {
+      "initialization_options": {
+        "experimentalFeatures": {
+          "prefillRequiredFields": true
+        }
+      }
+    }
+  },
+  "show_whitespaces": "all",
+  "soft_wrap": "editor_width",
+  "tab_size": 2,
+  "terminal": {
+    "copy_on_select": true,
+    "font_family": "JetBrainsMono Nerd Font",
+    "font_size": 15.0
+  },
+  "theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "One Dark"
+  },
+  "ui_font_size": 16
+}
+EOF
+) '
+def fromjsonc:
+  gsub("(?<str>\"(?:\\\\.|[^\"\\\\])*\")|//[^\\r\\n]*|/\\*[\\s\\S]*?\\*/"; "\(.str // "")")
+  | gsub("(?<str>\"(?:\\\\.|[^\"\\\\])*\")|,(?<end>\\s*[}\\]])"; "\(.str // .end)")
+  | if test("^\\s*$") then {} else fromjson end;
+
+(try input catch "") as $raw
+| ($raw | fromjsonc) as $current
+| ($current * ($patch | fromjsonc)) as $merged
+| if ($raw != "") and ($current == $merged) then
+    $raw | sub("\n$"; "")
+  else
+    $merged
+  end
+'
