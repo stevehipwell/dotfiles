@@ -1,11 +1,11 @@
 [user]
-name = "Steve Hipwell"
-email = "steve.hipwell@gmail.com"
+name = {{ .name | quote }}
+email = {{ .email | quote }}
 
 [signing]
 behavior = "own"
 backend = "ssh"
-key = "~/.ssh/id_ed25519.pub"
+key = {{ printf "%s.pub" .key | quote }}
 
 [templates]
 commit_trailers = """

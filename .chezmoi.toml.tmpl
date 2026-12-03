@@ -1,3 +1,6 @@
+{{- $projectsPath := promptString "Projects directory" "~/projects" -}}
+{{- $is_work := promptBool "Is work machine" false -}}
+
 {{- if lookPath "delta" }}
 pager = "delta"
 {{- end }}
@@ -6,6 +9,13 @@ pager = "delta"
 name = "Steve Hipwell"
 email = "steve.hipwell@gmail.com"
 key = "~/.ssh/id_ed25519"
+projectsPath = {{ $projectsPath | quote }}
+wsl = {{ and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+
+[data.work]
+enabled = {{ $is_work }}
+email = "steve.hipwell@lexisnexisrisk.com"
+key = "~/.ssh/lnrisk_ed25519"
 
 [git]
 autoCommit = false

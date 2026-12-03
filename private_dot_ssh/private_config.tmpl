@@ -1,4 +1,17 @@
+{{- if not .work.enabled -}}
 Host *
   AddKeysToAgent yes
   IdentitiesOnly yes
   IdentityFile {{ .key }}
+{{- else -}}
+Host lnrisk.github.com
+  HostName github.com
+  AddKeysToAgent yes
+  IdentitiesOnly yes
+  IdentityFile {{ .work.key }}
+
+Host * !lnrisk.github.com
+  AddKeysToAgent yes
+  IdentitiesOnly yes
+  IdentityFile {{ .key }}
+{{- end }}

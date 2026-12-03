@@ -1,0 +1,35 @@
+biome.json
+justfile
+README.md
+
+{{- if eq .chezmoi.os "windows" }}
+.bash_profile
+.bashrc
+.profile
+.zprofile
+.zshrc
+.config/autostart/**
+.config/environment.d/**
+.config/ghostty/**
+.config/homebrew/**
+.config/shell/**
+{{- else }}
+**/*windows*
+.wslconfig
+.config/powershell/**
+.config/scoop/**
+appdata/**
+documents/**
+{{- end }}
+
+{{- if .wsl }}
+.config/autostart/**
+.config/environment.d/**
+.config/ghostty/**
+{{- else }}
+.config/wsl/**
+{{- end }}
+
+{{- if not .work.enabled }}
+**/*lnrisk*
+{{- end }}

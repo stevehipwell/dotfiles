@@ -1,0 +1,11 @@
+--when.repositories = [
+  {{ joinPath .projectsPath "lnrisk" | quote }},
+]
+
+[user]
+email = {{ .work.email | quote }}
+
+[signing]
+behavior = "own"
+backend = "ssh"
+key = {{ printf "%s.pub" .work.key | quote }}

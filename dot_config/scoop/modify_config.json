@@ -1,0 +1,25 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $patch := `
+{
+  "alias": {
+    "ls": "scoop-ls",
+    "upgrade": "scoop-upgrade",
+  },
+  "aria2-enabled": true,
+  "cat_style": "auto",
+  "debug": false,
+  "scoop_branch": "master",
+  "scoop_repo": "https://github.com/scoopinstaller/scoop",
+  "use_lessmsi": true,
+  "use_sqlite_cache": true
+}
+` | fromJsonc -}}
+{{- $raw := .chezmoi.stdin | trim -}}
+{{- $current := dict -}}
+{{- if $raw }}{{ $current = fromJsonc $raw }}{{ end -}}
+{{- $merged := mergeOverwrite (deepCopy $current) $patch -}}
+{{- if and $raw (eq ($current | toJson) ($merged | toJson)) -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ $merged | toPrettyJson }}
+{{- end -}}

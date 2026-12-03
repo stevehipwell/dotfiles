@@ -1,0 +1,19 @@
+# Requires Add-PathEntry from functions.ps1
+
+$Env:XDG_CONFIG_HOME = "$HOME\.config"
+$Env:XDG_CACHE_HOME = "$HOME\.cache"
+$Env:XDG_DATA_HOME = "$HOME\.local\share"
+$Env:XDG_STATE_HOME = "$HOME\.local\state"
+
+$Env:EDITOR = "hx"
+$Env:VISUAL = "hx"
+$Env:TERM = "xterm-256color"
+
+$Env:GOPATH = "$HOME\go"
+$Env:GOTELEMETRY = "local"
+$Env:HELIX_CONFIG_DIR = "$HOME\.config\helix"
+
+# Last call ends up first: GOPATH\bin, then .local\bin, then the rest
+Add-PathEntry -Path "$HOME\.local\bin"
+Add-PathEntry -Path "$Env:GOPATH\bin"
+Add-PathEntry -Path "$HOME\scoop\modules" -Variable PSModulePath

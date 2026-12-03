@@ -1,0 +1,72 @@
+--when.platforms = ["windows"]
+
+# Needs pwsh >= 7.4 for -CommandWithArgs, which populates $args.
+# Overrides the sh -c aliases from config.toml.
+
+[aliases]
+fixup = [
+  "util",
+  "exec",
+  "--",
+  "pwsh",
+  "-NoProfile",
+  "-CommandWithArgs",
+  '''
+$ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+if (jj log -r '@ & empty()' --no-graph -T commit_id) { [Console]::Error.WriteLine('Working copy is empty'); exit 1 }
+$target = if ($args.Count -and $args[0]) { $args[0] } else { '@-' }
+$subj = jj log -r $target --no-graph -T 'description.first_line()'
+if (-not $subj) { [Console]::Error.WriteLine('Target commit has no description'); exit 1 }
+while ($subj.StartsWith('fixup! ')) { $subj = $subj.Substring(7) }
+jj commit -m "fixup! $subj"
+'''
+]
+
+publish = [
+  "util",
+  "exec",
+  "--",
+  "pwsh",
+  "-NoProfile",
+  "-CommandWithArgs",
+  '''
+$ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+$target = 'coalesce(@ ~ empty(), @-)'
+if ($args.Count -and -not $args[0].StartsWith('-')) {
+  $rest = @($args | Select-Object -Skip 1)
+  jj git push --named "$($args[0])=$target" @rest
+} else {
+  jj git push --change $target @args
+}
+'''
+]
+
+republish = [
+  "util",
+  "exec",
+  "--",
+  "pwsh",
+  "-NoProfile",
+  "-CommandWithArgs",
+  '''
+$ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+$target = 'coalesce(@ ~ empty(), @-)'
+if (-not (jj log -r "$target & bookmarks() ~ trunk()" --no-graph -T bookmarks)) { jj tug }
+jj git push --revisions $target @args
+'''
+]
+
+ws = [
+  "util",
+  "exec",
+  "--",
+  "pwsh",
+  "-NoProfile",
+  "-CommandWithArgs",
+  '''
+$ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+if (-not $args.Count) { [Console]::Error.WriteLine('usage: jj ws <name> [args...]'); exit 1 }
+$rest = @($args | Select-Object -Skip 1)
+jj workspace add "$(jj workspace root)_$($args[0])" --name $args[0] @rest
+'''
+]

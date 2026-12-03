@@ -1,7 +1,5 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
-jq --null-input --raw-input --raw-output --slurp --sort-keys --indent 2 --rawfile patch <(cat << 'EOF'
+{{- /* chezmoi:modify-template */ -}}
+{{- $patch := `
 {
   "auto_install_extensions": {
     "biome": true,
@@ -144,7 +142,7 @@ jq --null-input --raw-input --raw-output --slurp --sort-keys --indent 2 --rawfil
   "terminal": {
     "copy_on_select": true,
     "font_family": "JetBrainsMono Nerd Font",
-    "font_size": 15.0
+    "font_size": 15
   },
   "theme": {
     "mode": "system",
@@ -153,19 +151,13 @@ jq --null-input --raw-input --raw-output --slurp --sort-keys --indent 2 --rawfil
   },
   "ui_font_size": 16
 }
-EOF
-) '
-def fromjsonc:
-  gsub("(?<str>\"(?:\\\\.|[^\"\\\\])*\")|//[^\\r\\n]*|/\\*[\\s\\S]*?\\*/"; "\(.str // "")")
-  | gsub("(?<str>\"(?:\\\\.|[^\"\\\\])*\")|,(?<end>\\s*[}\\]])"; "\(.str // .end)")
-  | if test("^\\s*$") then {} else fromjson end;
-
-(try input catch "") as $raw
-| ($raw | fromjsonc) as $current
-| ($current * ($patch | fromjsonc)) as $merged
-| if ($raw != "") and ($current == $merged) then
-    $raw | sub("\n$"; "")
-  else
-    $merged
-  end
-'
+` | fromJsonc -}}
+{{- $raw := .chezmoi.stdin | trim -}}
+{{- $current := dict -}}
+{{- if $raw }}{{ $current = fromJsonc $raw }}{{ end -}}
+{{- $merged := mergeOverwrite (deepCopy $current) $patch -}}
+{{- if and $raw (eq ($current | toJson) ($merged | toJson)) -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ $merged | toPrettyJson }}
+{{- end -}}

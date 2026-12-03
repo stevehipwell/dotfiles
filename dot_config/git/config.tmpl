@@ -1,13 +1,19 @@
 [user]
-  name = Steve Hipwell
-  email = steve.hipwell@gmail.com
-  signingkey = ~/.ssh/id_ed25519.pub
+  name = {{ .name }}
+  email = {{ .email }}
+  signingkey = {{ printf "%s.pub" .key }}
 [core]
   ignorecase = false
   autocrlf = input
-  excludesfile = ~/.gitignore
   untrackedCache = true
   pager = delta
+{{- if eq .chezmoi.os "windows" }}
+  longpaths = true
+  fsmonitor = true
+  sshCommand = C:/PROGRA~1/OpenSSH/ssh.exe
+[http]
+  sslBackend = schannel
+{{- end }}
 [delta]
   line-numbers = true
   navigate = true
@@ -19,6 +25,10 @@
   ui = auto
 [gpg]
   format = ssh
+{{- if eq .chezmoi.os "windows" }}
+[gpg "ssh"]
+  program = C:/PROGRA~1/OpenSSH/ssh-keygen.exe
+{{- end }}
 [status]
   showStash = true
 [log]
@@ -93,3 +103,14 @@
   fixupsha = log -n 1 --format=%H --invert-grep --grep='^fixup! ' HEAD
   fixup = "!f(){ git commit --fixup=\"$(git fixupsha)\" \"$@\"; }; f"
   tagp = "!f(){ git tag \"$1\" && git push origin \"$1\"; }; f"
+{{- if .work.enabled }}
+[url "ssh://git@lnrisk.github.com/risk-"]
+  insteadOf = git@github.com:risk-
+  insteadOf = ssh://git@github.com/risk-
+  insteadOf = https://github.com/risk-
+  insteadOf = git::https://github.com/risk-
+[includeIf "hasconfig:remote.*.url:ssh://git@lnrisk.github.com/risk-*/**"]
+  path = ~/.config/git/config_lnrisk
+[includeIf "gitdir:{{ joinPath .projectsPath "lnrisk" | replace "\\" "/" }}/"]
+  path = ~/.config/git/config_lnrisk
+{{- end }}
