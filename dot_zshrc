@@ -44,6 +44,8 @@ fi
 # Shared Functions
 [[ -f "${HOME}/.config/shell/functions.sh" ]] && source "${HOME}/.config/shell/functions.sh"
 
+set_win_title() { print -Pn '\e]0;%~\a'; }
+
 # Reset any Prezto theme variable set by Dakota's /etc/zshrc
 unset ZSH_THEME
 
@@ -104,6 +106,8 @@ unset tool
 
 # Starship Prompt (replaces any duplicate precmd hook from /etc/zshrc)
 if command -v starship &>/dev/null; then
+  [[ -n "${WSL_DISTRO_NAME}" ]] && precmd_functions+=(set_win_title)
+
   eval "$(starship init zsh)"
 fi
 

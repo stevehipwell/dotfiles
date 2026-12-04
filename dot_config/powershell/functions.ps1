@@ -15,3 +15,7 @@ function Add-PathEntry {
   $entries = if ($current) { @($current -split [regex]::Escape($separator)) | Where-Object { $_ -ne $Path } } else { @() }
   [Environment]::SetEnvironmentVariable($Variable, ((@($Path) + $entries) -join $separator), 'Process')
 }
+
+function Invoke-Starship-PreCommand {
+  $Host.UI.RawUI.WindowTitle = (Get-Location).Path.Replace($HOME, '~').Replace('\', '/')
+}
