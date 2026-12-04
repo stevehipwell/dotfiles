@@ -10,7 +10,7 @@ Host lnrisk.github.com
   IdentitiesOnly yes
   IdentityFile {{ .work.key }}
 
-Host * !lnrisk.github.com
+Host !lnrisk.github.com
   AddKeysToAgent yes
   IdentitiesOnly yes
   IdentityFile {{ .key }}
