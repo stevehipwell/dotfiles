@@ -7,6 +7,9 @@ format = "$hostname$env_var$directory$vcs$character"
 # Maximum vertical density
 add_newline = false
 
+# Allow the prompt to be printed even if Starship takes longer than this many milliseconds to print
+command_timeout = 5000
+
 # Only shown in SSH sessions
 [hostname]
 ssh_only = true
