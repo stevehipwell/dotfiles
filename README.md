@@ -152,7 +152,9 @@ chezmoi maps source names to targets (`dot_` becomes `.`, `private_` sets restri
 
 ## SSH Keys & Agent
 
-chezmoi manages the SSH client config (`~/.ssh/config`), but not the keys or the agent. Create the keys and start the agent on each machine before the first commit or push, because Git and Jujutsu use the same keys for signing and for remote access.
+chezmoi manages the SSH client config (`~/.ssh/config`), but not the keys or the agent. Set these up after the first `chezmoi init --apply`, and before the first commit or push, because Git and Jujutsu use the same keys for signing and for remote access.
+
+The keys aren't needed to bootstrap the dotfiles, as long as you initialise from the HTTPS URL (`chezmoi init --apply https://github.com/stevehipwell/dotfiles.git`). Cloning over SSH instead needs a key registered with GitHub and a running agent first, which is why the HTTPS URL is the simpler choice. Once the keys exist, switch the source repository's `origin` to SSH so pushes use them (`chezmoi cd`, then `git remote set-url origin git@github.com:stevehipwell/dotfiles.git`, or the `jj git remote set-url` equivalent).
 
 ### Keys
 

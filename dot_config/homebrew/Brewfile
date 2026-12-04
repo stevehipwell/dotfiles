@@ -106,10 +106,10 @@ brew "ykman"
 # CLIs
 cask "antigravity-cli"
 cask "copilot-cli"
-cask "jsonschema"
 brew "hashicorp/tap/terraform"
 brew "opentofu"
-cask "tflint"
+cask "sourcemeta/apps/jsonschema"
+cask "terraform-linters/tap/tflint"
 
 # Desktop Casks, Fonts & GUI Flatpaks (skipped in WSL2)
 if OS.linux? && !File.exist?("/proc/sys/fs/binfmt_misc/WSLInterop")
