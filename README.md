@@ -150,6 +150,91 @@ chezmoi maps source names to targets (`dot_` becomes `.`, `private_` sets restri
 
 - `origin` auto-tracks all bookmarks. `upstream` only fetches and tracks `main`, `master` and `stevehipwell/*`, with no tags.
 
+## SSH Keys & Agent
+
+chezmoi manages the SSH client config (`~/.ssh/config`), but not the keys or the agent. Create the keys and start the agent on each machine before the first commit or push, because Git and Jujutsu use the same keys for signing and for remote access.
+
+### Keys
+
+The key paths come from `.chezmoi.toml.tmpl`, and the matching `.pub` files are used for commit signing in both Git and Jujutsu.
+
+| Key | Used for | When |
+| :--- | :--- | :--- |
+| `~/.ssh/id_ed25519` | Default identity, and signing | Always |
+| `~/.ssh/lnrisk_ed25519` | `lnrisk.github.com` host, and work signing | Work machines only |
+
+1. Generate the key (and the work key on a work machine), using a passphrase:
+
+   ```sh
+   ssh-keygen -t ed25519 -C "steve.hipwell@gmail.com" -f ~/.ssh/id_ed25519
+   ssh-keygen -t ed25519 -C "steve.hipwell@lexisnexisrisk.com" -f ~/.ssh/lnrisk_ed25519
+   ```
+
+   On Windows run the same commands in `pwsh`, which uses Windows OpenSSH.
+
+2. Add each public key to the matching GitHub account twice: once as an **Authentication Key** and once as a **Signing Key** (GitHub treats these as separate entries, even for the same key).
+
+3. Check that the keys work:
+
+   ```sh
+   ssh -T git@github.com
+   ssh -T git@lnrisk.github.com   # work machines only
+   ```
+
+`~/.ssh/config` is a `private_` file, so chezmoi keeps it at mode `0600`. It sets `IdentitiesOnly yes`, so only the configured key is offered for each host, and `AddKeysToAgent yes`, so a key is loaded into the agent the first time it is used and you only enter its passphrase once per session.
+
+### Agent
+
+The dotfiles don't start an agent or set `SSH_AUTH_SOCK`, so the agent has to come from the platform. Check that one is running and reachable with:
+
+```sh
+echo "$SSH_AUTH_SOCK"
+ssh-add -l
+```
+
+`ssh-add -l` printing `The agent has no identities.` is fine, because keys are added on first use. Run `ssh-add ~/.ssh/id_ed25519` to load a key by hand.
+
+- **Bluefin Dakota:** if the GNOME session already exports `SSH_AUTH_SOCK` in a terminal, there is nothing to do. If it is empty, use the [systemd user agent](#systemd-user-agent).
+
+- **WSL2 (Fedora):** use the [systemd user agent](#systemd-user-agent). Systemd is enabled by `wsl.conf`, and the Windows agent can't be shared because Windows interop is disabled.
+
+- **Windows:** use the Windows OpenSSH agent, which is the OpenSSH that Git is pointed at. Run the first two commands once in an elevated `pwsh`, then add the keys as a normal user:
+
+  ```powershell
+  Get-Service ssh-agent | Set-Service -StartupType Automatic
+  Start-Service ssh-agent
+  ssh-add $HOME\.ssh\id_ed25519
+  ```
+
+  Git for Windows' bundled `ssh-agent` isn't used, because `core.sshCommand` and `gpg.ssh.program` both point at `C:\Program Files\OpenSSH`.
+
+#### systemd user agent
+
+For Linux machines without a session agent, run `ssh-agent` as a systemd user service. Create `~/.config/systemd/user/ssh-agent.service` (chezmoi doesn't manage this file):
+
+```ini
+[Unit]
+Description=SSH key agent
+
+[Service]
+Type=simple
+Environment=SSH_AUTH_SOCK=%t/ssh-agent.socket
+ExecStart=/usr/bin/ssh-agent -D -a $SSH_AUTH_SOCK
+
+[Install]
+WantedBy=default.target
+```
+
+Enable it, and point the shells at the socket. Shells don't pick it up on their own, so add the `export` line to `~/.config/shell/env.sh` with `chezmoi edit --apply ~/.config/shell/env.sh`:
+
+```sh
+systemctl --user enable --now ssh-agent.service
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+```
+
+> [!NOTE]
+> Commit signing signs through the agent, so a passphrase-protected key that isn't loaded prompts on the first commit of a session. Run `ssh-add` first to load it up front.
+
 ## Editors
 
 ### Helix
