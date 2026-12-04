@@ -111,6 +111,6 @@
   insteadOf = git::https://github.com/risk-
 [includeIf "hasconfig:remote.*.url:ssh://git@lnrisk.github.com/risk-*/**"]
   path = ~/.config/git/config_lnrisk
-[includeIf "gitdir:{{ joinPath .projectsPath "lnrisk" | replace "\\" "/" }}/"]
+[includeIf "gitdir:{{ joinPath .projectsPath "github.com/lnrisk" | replace "\\" "/" }}/"]
   path = ~/.config/git/config_lnrisk
 {{- end }}
