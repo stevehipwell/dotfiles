@@ -12,6 +12,7 @@ $Env:TERM = "xterm-256color"
 $Env:GOPATH = "$HOME\go"
 $Env:GOTELEMETRY = "local"
 $Env:HELIX_CONFIG_DIR = "$HOME\.config\helix"
+$Env:JJ_CONFIG = "$HOME\.config\jj"
 
 # Last call ends up first: GOPATH\bin, then .local\bin, then the rest
 Add-PathEntry -Path "$HOME\.local\bin"
