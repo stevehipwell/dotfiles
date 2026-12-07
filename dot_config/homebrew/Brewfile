@@ -92,8 +92,6 @@ brew "nerdctl"
 brew "oras"
 brew "slirp4netns"
 brew "syft"
-krew "ctx"
-krew "ns"
 
 # System, networking, backup & security keys
 brew "bind"

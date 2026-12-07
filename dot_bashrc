@@ -20,6 +20,21 @@ fi
 
 # Shared Environment & Aliases
 [[ -f "${HOME}/.config/shell/env.sh" ]] && source "${HOME}/.config/shell/env.sh"
+
+# Deduplicate PATH, keeping the first occurrence (Bash has no equivalent of Zsh's `typeset -U`)
+_path=""
+_rest="${PATH}:"
+while [[ -n "${_rest}" ]]; do
+  _dir="${_rest%%:*}"
+  _rest="${_rest#*:}"
+  [[ -z "${_dir}" ]] && continue
+  case ":${_path}:" in
+    *":${_dir}:"*) ;;
+    *) _path="${_path:+${_path}:}${_dir}" ;;
+  esac
+done
+export PATH="${_path}"
+unset _path _rest _dir
 [[ -f "${HOME}/.config/shell/aliases.sh" ]] && source "${HOME}/.config/shell/aliases.sh"
 
 # Mise Activation
