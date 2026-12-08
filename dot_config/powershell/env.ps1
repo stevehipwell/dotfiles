@@ -14,6 +14,7 @@ $Env:GOTELEMETRY = "local"
 $Env:JJ_CONFIG = "${Env:XDG_CONFIG_HOME}\jj"
 $ENV:KREW_ROOT = "${HOME}\.krew"
 $Env:K9S_CONFIG_DIR = "${Env:XDG_CONFIG_HOME}\k9s"
+$ENV:ZELLIJ_CONFIG_DIR = "${Env:XDG_CONFIG_HOME}\zellij"
 
 # Last call ends up first: GOPATH\bin, then .local\bin, then the rest
 Add-PathEntry -Path "${HOME}\.local\bin"
