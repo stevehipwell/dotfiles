@@ -42,6 +42,15 @@ pager = "delta"
 difft = ["diff", "--tool", "difft"]
 showt = ["show", "--tool", "difft"]
 
+# Fetch from the remote and rebase @ onto the trunk.
+pull = [
+  "exec",
+  "--",
+  "sh",
+  "-c",
+  "set -euo pipefail; jj git fetch && jj rebase --onto 'trunk()'",
+]
+
 # Seal working-copy changes as a "fixup! <subject>" commit targeting @- (or a given revset).
 fixup = [
   "util",

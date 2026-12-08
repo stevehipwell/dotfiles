@@ -18,6 +18,13 @@ email = "steve.hipwell@lexisnexisrisk.com"
 key = "~/.ssh/lnrisk_ed25519"
 
 [git]
+command = "jj"
+autoAdd = false
 autoCommit = false
 autoPush = false
 pager = "delta"
+
+[update]
+command = "jj"
+args = ["pull"]
+apply = true
