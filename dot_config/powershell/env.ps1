@@ -11,7 +11,6 @@ $Env:TERM = "xterm-256color"
 
 $Env:GOPATH = "${HOME}\go"
 $Env:GOTELEMETRY = "local"
-$Env:HELIX_CONFIG_DIR = "${Env:XDG_CONFIG_HOME}\helix"
 $Env:JJ_CONFIG = "${Env:XDG_CONFIG_HOME}\jj"
 $ENV:KREW_ROOT = "${HOME}\.krew"
 $Env:K9S_CONFIG_DIR = "${Env:XDG_CONFIG_HOME}\k9s"

@@ -1,6 +1,10 @@
 theme_dark "catppuccin-mocha"
 theme_light "catppuccin-latte"
 
+{{- if eq .chezmoi.os "windows" -}}
+default_shell "pwsh.exe"
+{{- end }}
+
 default_layout "compact"
 pane_frames false
 simplified_ui true
