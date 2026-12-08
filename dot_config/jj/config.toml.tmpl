@@ -47,9 +47,10 @@ pull = [
   "util",
   "exec",
   "--",
-  "sh",
-  "-c",
-  "set -euo pipefail; jj git fetch && jj rebase --onto 'trunk()'",
+  {{- range .shell }}
+  {{ . | quote }},
+  {{- end }}
+  "{{ .shell_strict }} jj git fetch && jj rebase --onto 'trunk()'",
 ]
 
 # Seal working-copy changes as a "fixup! <subject>" commit targeting @- (or a given revset).
@@ -57,9 +58,10 @@ fixup = [
   "util",
   "exec",
   "--",
-  "sh",
-  "-c",
-  "set -e; [ -z \"$(jj log -r '@ & empty()' --no-graph -T commit_id)\" ] || { echo 'Working copy is empty' >&2; exit 1; }; target=\"${1:-@-}\"; subj=$(jj log -r \"$target\" --no-graph -T 'description.first_line()'); [ -n \"$subj\" ] || { echo 'Target commit has no description' >&2; exit 1; }; while [ \"${subj#fixup! }\" != \"$subj\" ]; do subj=\"${subj#fixup! }\"; done; jj commit -m \"fixup! $subj\"",
+  {{- range .shell }}
+  {{ . | quote }},
+  {{- end }}
+  "{{ .shell_strict }} [ -z \"$(jj log -r '@ & empty()' --no-graph -T commit_id)\" ] || { echo 'Working copy is empty' >&2; exit 1; }; target=\"${1:-@-}\"; subj=$(jj log -r \"$target\" --no-graph -T 'description.first_line()'); [ -n \"$subj\" ] || { echo 'Target commit has no description' >&2; exit 1; }; while [ \"${subj#fixup! }\" != \"$subj\" ]; do subj=\"${subj#fixup! }\"; done; jj commit -m \"fixup! $subj\"",
   "",
 ]
 
@@ -96,9 +98,10 @@ publish = [
   "util",
   "exec",
   "--",
-  "sh",
-  "-c",
-  "set -e; target='coalesce(@ ~ empty(), @-)'; if [ $# -gt 0 ] && [ \"${1#-}\" = \"$1\" ]; then name=\"$1\"; shift; jj git push --named \"$name=$target\" \"$@\"; else jj git push --change \"$target\" \"$@\"; fi",
+  {{- range .shell }}
+  {{ . | quote }},
+  {{- end }}
+  "{{ .shell_strict }} target='coalesce(@ ~ empty(), @-)'; if [ $# -gt 0 ] && [ \"${1#-}\" = \"$1\" ]; then name=\"$1\"; shift; jj git push --named \"$name=$target\" \"$@\"; else jj git push --change \"$target\" \"$@\"; fi",
   "",
 ]
 
@@ -107,14 +110,24 @@ republish = [
   "util",
   "exec",
   "--",
-  "sh",
-  "-c",
-  "set -e; target='coalesce(@ ~ empty(), @-)'; [ -n \"$(jj log -r \"$target & bookmarks() ~ trunk()\" --no-graph -T bookmarks)\" ] || jj tug; jj git push --revisions \"$target\" \"$@\"",
+  {{- range .shell }}
+  {{ . | quote }},
+  {{- end }}
+  "{{ .shell_strict }} target='coalesce(@ ~ empty(), @-)'; [ -n \"$(jj log -r \"$target & bookmarks() ~ trunk()\" --no-graph -T bookmarks)\" ] || jj tug; jj git push --revisions \"$target\" \"$@\"",
   "",
 ]
 
 # Create a sibling workspace at ../<repo>_<name> named <name>@, forwarding any extra flags to `jj workspace add` (must be run from the primary checkout).
-ws = ["util", "exec", "--", "sh", "-c", 'name="${1:?usage: jj ws <name> [args...]}"; shift; exec jj workspace add "$(jj workspace root)_${name}" --name "$name" "$@"', "_"]
+ws = [
+  "util",
+  "exec",
+  "--",
+  {{- range .shell }}
+  {{ . | quote }},
+  {{- end }}
+  "{{ .shell_strict }} name=\"${1:?usage: jj ws <name> [args...]}\"; shift; exec jj workspace add \"$(jj workspace root)_${name}\" --name \"$name\" \"$@\"",
+  "_"
+]
 
 [remotes.origin]
 auto-track-bookmarks = "glob:\"*\""

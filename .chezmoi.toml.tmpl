@@ -9,6 +9,13 @@ pager = "delta"
 name = "Steve Hipwell"
 email = "steve.hipwell@gmail.com"
 key = "~/.ssh/id_ed25519"
+{{- if eq .chezmoi.os "windows" }}
+shell = ["pwsh", "-NoProfile", "-Command"]
+shell_strict = "$ErrorActionPreference = 'Stop';"
+{{- else }}
+shell = ["sh", "-c"]
+shell_strict = "set -eu;"
+{{- end }}
 projectsPath = {{ $projectsPath | quote }}
 wsl = {{ and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
 
