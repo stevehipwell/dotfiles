@@ -2,9 +2,11 @@
 
 # Single line format
 # format = "$directory$git_branch$git_commit$git_state$git_metrics$git_status$character"
-format = "$hostname$env_var$directory$vcs$character"
+format = """
+[▌](bold cyan)$hostname$env_var$directory$vcs
+$character"""
 
-# Maximum vertical density
+# Keep the prompt dense
 add_newline = false
 
 # Allow the prompt to be printed even if Starship takes longer than this many milliseconds to print

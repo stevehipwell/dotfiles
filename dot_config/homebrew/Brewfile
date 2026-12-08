@@ -26,6 +26,7 @@ brew "tealdeer"
 brew "tmux"
 brew "trash-cli"
 brew "zoxide"
+brew "zellij"
 brew "zsh"
 
 # Version control & dotfiles
