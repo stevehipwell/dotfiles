@@ -1,7 +1,6 @@
 [[language]]
 name = "bash"
 auto-format = true
-language-servers = ["bash-language-server"]
 
 [[language]]
 name = "go"
@@ -10,58 +9,51 @@ language-servers = ["gopls", "golangci-lint-lsp"]
 formatter = { command = "golangci-lint", args = ["fmt", "--stdin"] }
 
 [[language]]
-name = "gotmpl"
-scope = "source.gotmpl"
-file-types = [{ glob = "templates/**/*.yaml" }, { glob = "templates/**/*.tpl" }]
-language-servers = ["helm-ls"]
-formatter = { command = "yamlfmt", args = ["-quiet", "-in"] }
-
-[[language]]
 name = "hcl"
 auto-format = true
-language-servers = ["terraform-ls"]
+
+[[language]]
+name = "helm"
+auto-format = true
+formatter = { command = "helmfmt" }
 
 [[language]]
 name = "json"
+auto-format = true
 language-servers = ["biome", "vscode-json-language-server"]
 
 [[language]]
 name = "jsonc"
+auto-format = true
 language-servers = ["biome", "vscode-json-language-server"]
 
 [[language]]
 name = "just"
-language-servers = ["just-lsp"]
+auto-format = true
 indent = { tab-width = 2, unit = "  " }
 
 [[language]]
 name = "markdown"
-language-servers = ["marksman", "rumdl"]
-formatter = { command = "rumdl", args = ["fmt", "--quiet", "--stdin"] }
+auto-format = true
+language-servers = ["rumdl", "marksman"]
 
 [[language]]
 name = "rust"
 auto-format = true
-language-servers = ["rust-analyzer"]
 
 [[language]]
 name = "tfvars"
 auto-format = true
-language-servers = ["terraform-ls"]
 
 [[language]]
 name = "toml"
+auto-format = true
 language-servers = ["tombi"]
-formatter = { command = "tombi", args = ["format", "-"] }
 
 [[language]]
 name = "yaml"
-language-servers = ["yaml-language-server"]
+auto-format = true
 formatter = { command = "yamlfmt", args = ["-quiet", "-in"] }
-
-[language-server.bash-language-server]
-command = "bash-language-server"
-args = ["start"]
 
 [language-server.bash-language-server.config.bashIde]
 shellcheckPath = "shellcheck"
@@ -74,54 +66,33 @@ ignoreEditorconfig = false
 command = "biome"
 args = ["lsp-proxy"]
 
-[language-server.golangci-lint-lsp]
-command = "golangci-lint-langserver"
-
 [language-server.golangci-lint-lsp.config]
 command = ["golangci-lint", "run", "--output.json.path", "stdout", "--show-stats=false", "--output.text.path="]
 
 [language-server.gopls]
-command = "gopls"
 config = { "ui.completion.usePlaceholders" = true, "formatting.gofumpt" = true }
 
-[language-server.helm-ls]
-command = "helm_ls"
-args = ["serve"]
-
-[language-server.helm-ls.config."helm-ls"]
+[language-server.helm_ls.config."helm-ls"]
 logLevel = "info"
 
-[language-server.helm-ls.config."helm-ls".yamlls]
+[language-server.helm_ls.config."helm-ls".yamlls]
 enabled = true
-
-[language-server.just-lsp]
-command = "just-lsp"
 
 [language-server.rumdl]
 command = "rumdl"
 args = ["server"]
 
 [language-server.terraform-ls]
-command = "terraform-ls"
-args = ["serve"]
 config = { experimentalFeatures = { prefillRequiredFields = true } }
-
-[language-server.vscode-json-language-server]
-command = "vscode-json-language-server"
-args = ["--stdio"]
 
 [language-server.vscode-json-language-server.config.json]
 validate = { enable = true }
 format = { enable = false }
 
-[language-server.vscode-json-language-server.config.json.schemas]
-# Add any JSON schemas you use frequently
-
-[language-server.yaml-language-server]
-command = "yaml-language-server"
-args = ["--stdio"]
-
 [language-server.yaml-language-server.config.yaml]
 format = { enable = false }
 validation = true
-schemas = { "kubernetes" = "*.k8s.yaml", "https://json.schemastore.org/kustomization.json" = "kustomization.yaml", "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/all.json" = ["k8s/*.yaml"] }
+
+[language-server.yaml-language-server.config.yaml.schemas]
+"https://json.schemastore.org/kustomization.json" = ["kustomization.yaml", "kustomization.yml"]
+"kubernetes" = ["*.k8s.yaml", "*.k8s.yml"]

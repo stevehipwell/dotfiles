@@ -5,4 +5,5 @@ tool_update.global_auto = true
 
 [tools]
 "go:github.com/nametake/golangci-lint-langserver" = "latest"
+"go:github.com/digitalstudium/helmfmt" = "v0.6.0"
 "github:FredrikBakken/actdocs-rs" = "latest"
