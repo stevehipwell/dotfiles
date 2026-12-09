@@ -1,0 +1,113 @@
+[language-defaults]
+language-servers = ["copilot"]
+
+[[language]]
+name = "bash"
+auto-format = true
+
+[[language]]
+name = "go"
+auto-format = true
+language-servers = ["gopls", "golangci-lint-lsp", "copilot"]
+formatter = { command = "golangci-lint", args = ["fmt", "--stdin"] }
+
+[[language]]
+name = "hcl"
+auto-format = true
+
+[[language]]
+name = "helm"
+auto-format = true
+formatter = { command = "helmfmt" }
+
+[[language]]
+name = "json"
+auto-format = true
+language-servers = ["biome", "vscode-json-language-server"]
+
+[[language]]
+name = "jsonc"
+auto-format = true
+language-servers = ["biome", "vscode-json-language-server"]
+
+[[language]]
+name = "just"
+auto-format = true
+indent = { tab-width = 2, unit = "  " }
+
+[[language]]
+name = "markdown"
+auto-format = true
+language-servers = ["rumdl", "marksman"]
+
+[[language]]
+name = "rust"
+auto-format = true
+
+[[language]]
+name = "tfvars"
+auto-format = true
+
+[[language]]
+name = "toml"
+auto-format = true
+language-servers = ["tombi"]
+
+[[language]]
+name = "yaml"
+auto-format = true
+formatter = { command = "yamlfmt", args = ["-quiet", "-in"] }
+
+[language-server.bash-language-server.config.bashIde]
+shellcheckPath = "shellcheck"
+
+[language-server.bash-language-server.config.bashIde.shfmt]
+path = "shfmt"
+ignoreEditorconfig = false
+
+[language-server.biome]
+command = "biome"
+args = ["lsp-proxy"]
+
+[language-server.copilot]
+command = "copilot-language-server"
+args = ["--stdio"]
+
+[language-server.copilot.config.editorInfo]
+name = "Mitos"
+version = "0.1.0"
+
+[language-server.copilot.config.editorPluginInfo]
+name = "mitos-copilot"
+version = "0.1.0"
+
+[language-server.golangci-lint-lsp.config]
+command = ["golangci-lint", "run", "--output.json.path", "stdout", "--show-stats=false", "--output.text.path="]
+
+[language-server.gopls]
+config = { "ui.completion.usePlaceholders" = true, "formatting.gofumpt" = true }
+
+[language-server.helm_ls.config."helm-ls"]
+logLevel = "info"
+
+[language-server.helm_ls.config."helm-ls".yamlls]
+enabled = true
+
+[language-server.rumdl]
+command = "rumdl"
+args = ["server"]
+
+[language-server.terraform-ls]
+config = { experimentalFeatures = { prefillRequiredFields = true } }
+
+[language-server.vscode-json-language-server.config.json]
+validate = { enable = true }
+format = { enable = false }
+
+[language-server.yaml-language-server.config.yaml]
+format = { enable = false }
+validation = true
+
+[language-server.yaml-language-server.config.yaml.schemas]
+"https://json.schemastore.org/kustomization.json" = ["kustomization.yaml", "kustomization.yml"]
+"kubernetes" = ["*.k8s.yaml", "*.k8s.yml"]

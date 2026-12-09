@@ -5,8 +5,8 @@ $Env:XDG_CACHE_HOME = "${HOME}\.cache"
 $Env:XDG_DATA_HOME = "${HOME}\.local\share"
 $Env:XDG_STATE_HOME = "${HOME}\.local\state"
 
-$Env:EDITOR = "hx"
-$Env:VISUAL = "hx"
+$Env:EDITOR = "ms"
+$Env:VISUAL = "ms"
 $Env:TERM = "xterm-256color"
 
 $Env:GOPATH = "${HOME}\go"

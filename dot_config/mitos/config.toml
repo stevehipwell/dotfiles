@@ -1,0 +1,70 @@
+theme = "catppuccin_mocha"
+
+[editor]
+line-number = "relative"
+idle-timeout = 200
+
+[editor.cursor]
+highlight-line = true
+
+[editor.cursor.shape]
+normal = "block"
+insert = "bar"
+select = "underline"
+
+[editor.completion]
+replace = true
+
+[editor.format]
+on-save = true
+
+[editor.indent-guides]
+render = true
+character = "¦"
+
+[editor.statusline]
+left = ["mode", "spacer", "spinner", "file-name", "read-only-indicator", "file-modification-indicator"]
+right = ["diagnostics", "selections", "position", "file-encoding", "file-type"]
+mode.normal = "NORMAL"
+mode.insert = "INSERT"
+mode.select = "SELECT"
+mode.color = true
+
+[editor.file-picker]
+hidden = false
+
+[editor.diagnostics.inline]
+cursor-line = "info"
+
+[editor.diagnostics.end-of-line]
+severity = "hint"
+
+[editor.bufferline]
+show = "always"
+
+[editor.soft-wrap]
+enable = true
+wrap-indicator = "↪"
+
+[editor.whitespace]
+render = "all"
+
+[keys.normal]
+C-s = ":write"  # save without leaving normal mode
+
+[keys.normal.space]
+q = ":quit"  # quick quit
+Q = ":quit!"  # force quit
+s = ":write"  # save
+S = ":write-all"  # save all buffers
+
+[keys.insert]
+C-s = ["normal_mode", ":write"]  # save from insert mode
+C-y = "inline_completion_accept"
+C-e = "inline_completion_dismiss"
+C-g = "inline_completion_trigger"
+A-n = "inline_completion_next"
+A-p = "inline_completion_previous"
+
+[terminal]
+true-color = true

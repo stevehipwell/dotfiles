@@ -286,7 +286,7 @@ chezmoi apply
 ### Edit & Track Configurations
 
 ```sh
-# Edit a managed file and apply immediately (chezmoi uses $EDITOR / $VISUAL, which is hx)
+# Edit a managed file and apply immediately (chezmoi uses $EDITOR / $VISUAL)
 chezmoi edit --apply ~/.config/shell/aliases.sh
 
 # Sync changes made directly to target files back into the chezmoi source tree
