@@ -4,6 +4,7 @@ language-servers = ["copilot"]
 [[language]]
 name = "bash"
 auto-format = true
+language-servers = ["bash-language-server", "copilot"]
 
 [[language]]
 name = "go"
@@ -14,48 +15,54 @@ formatter = { command = "golangci-lint", args = ["fmt", "--stdin"] }
 [[language]]
 name = "hcl"
 auto-format = true
+language-servers = ["terraform-ls", "copilot"]
 
 [[language]]
 name = "helm"
 auto-format = true
+language-servers = ["helm_ls", "copilot"]
 formatter = { command = "helmfmt" }
 
 [[language]]
 name = "json"
 auto-format = true
-language-servers = ["biome", "vscode-json-language-server"]
+language-servers = ["biome", "vscode-json-language-server", "copilot"]
 
 [[language]]
 name = "jsonc"
 auto-format = true
-language-servers = ["biome", "vscode-json-language-server"]
+language-servers = ["biome", "vscode-json-language-server", "copilot"]
 
 [[language]]
 name = "just"
 auto-format = true
 indent = { tab-width = 2, unit = "  " }
+language-servers = ["just-lsp", "copilot"]
 
 [[language]]
 name = "markdown"
 auto-format = true
-language-servers = ["rumdl", "marksman"]
+language-servers = ["rumdl", "marksman", "copilot"]
 
 [[language]]
 name = "rust"
 auto-format = true
+language-servers = ["rust-analyzer", "copilot"]
 
 [[language]]
 name = "tfvars"
 auto-format = true
+language-servers = ["terraform-ls", "copilot"]
 
 [[language]]
 name = "toml"
 auto-format = true
-language-servers = ["tombi"]
+language-servers = ["tombi", "copilot"]
 
 [[language]]
 name = "yaml"
 auto-format = true
+language-servers = ["yaml-language-server", "copilot"]
 formatter = { command = "yamlfmt", args = ["-quiet", "-in"] }
 
 [language-server.bash-language-server.config.bashIde]
