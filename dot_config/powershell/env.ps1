@@ -9,8 +9,9 @@ $Env:EDITOR = "ms"
 $Env:VISUAL = "ms"
 $Env:TERM = "xterm-256color"
 
-$Env:GOPATH = "${HOME}\go"
 $Env:GOTELEMETRY = "local"
+
+$Env:GOPATH = "${HOME}\go"
 $Env:JJ_CONFIG = "${Env:XDG_CONFIG_HOME}\jj"
 $ENV:KREW_ROOT = "${HOME}\.krew"
 $Env:K9S_CONFIG_DIR = "${Env:XDG_CONFIG_HOME}\k9s"

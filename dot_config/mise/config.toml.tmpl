@@ -1,9 +1,14 @@
 [settings]
-disable_tools = ["node"]
+disable_tools = ["go", "node"]
 experimental = true
 tool_update.global_auto = true
 
 [tools]
+"github:FredrikBakken/actdocs-rs" = "latest"
+
 "go:github.com/nametake/golangci-lint-langserver" = "latest"
 "go:github.com/digitalstudium/helmfmt" = "v0.6.0"
-"github:FredrikBakken/actdocs-rs" = "latest"
+
+{{- if eq .chezmoi.os "windows" }}
+"npm:@github/copilot-language-server" = "latest"
+{{- end }}
