@@ -1,0 +1,3 @@
+#!/bin/sh
+/mnt/c/Windows/explorer.exe "$@"
+exit 0
