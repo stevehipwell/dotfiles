@@ -1,0 +1,63 @@
+{
+  "allowedUrls": [
+    "https://raw.githubusercontent.com",
+    "https://api.github.com",
+    "https://mitos.computer",
+    "https://zellij.dev",
+    "https://go.dev",
+    "https://pkg.go.dev",
+    "https://vuln.go.dev",
+    "https://proxy.golang.org",
+    "https://sum.golang.org",
+    "https://registry.terraform.io",
+    "https://registry.opentofu.org",
+    "https://google.github.io"
+  ],
+  "autoTier": "intelligence",
+  "fusionTier": "high",
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "~/.config/copilot/hooks/tool-policy.sh",
+        "powershell": "~/.config/copilot/hooks/tool-policy.ps1",
+        "timeoutSec": 5
+      }
+    ]
+  },
+  "model": "auto",
+  "programmaticToolCalling": true,
+  "sandbox": {
+    "enabled": true,
+    "addCurrentWorkingDirectory": true,
+    "sandboxMcpServers": false,
+    "sandboxLspServers": false,
+    "userPolicy": {
+      "filesystem": {
+        "readwritePaths": [
+          "~/.cache/go-build",
+          "~/.cache/golangci-lint",
+          "~/.cache/govulncheck",
+          "~/go/pkg/mod",
+          "~/.tflint.d",
+          "~/.terraform.d",
+          "/tmp"
+        ],
+        "readonlyPaths": [
+          "~/.config/copilot",
+          "~/.config/agents",
+          "~/.local",
+          "/home/linuxbrew/.linuxbrew"
+        ],
+        "deniedPaths": ["~/.ssh", "~/.gnupg", "~/.aws", "~/.netrc"]
+      },
+      "network": {
+        "allowOutbound": true,
+        "allowLocalNetwork": true,
+        "allowedHosts": [],
+        "blockedHosts": []
+      }
+    }
+  },
+  "theme": "github"
+}

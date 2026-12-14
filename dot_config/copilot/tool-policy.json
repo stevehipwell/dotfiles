@@ -1,0 +1,97 @@
+{
+  "allowTools": ["glob", "grep", "view"],
+  "allowCommands": {
+    "cat": {
+      "anyArgs": true
+    },
+    "crane": {
+      "subcommands": [
+        "catalog",
+        "config",
+        "digest",
+        "ls",
+        "manifest",
+        "validate",
+        "version"
+      ]
+    },
+    "cut": {
+      "anyArgs": true
+    },
+    "file": {
+      "anyArgs": true
+    },
+    "git": {
+      "subcommands": [
+        "blame",
+        "cat-file",
+        "describe",
+        "diff",
+        "log",
+        "ls-files",
+        "ls-tree",
+        "merge-base",
+        "rev-parse",
+        "shortlog",
+        "show",
+        "status",
+        "version"
+      ]
+    },
+    "go": {
+      "subcommands": ["build", "doc", "list", "test", "version", "vet"]
+    },
+    "golangci-lint": {
+      "subcommands": ["config", "linters", "run", "version"]
+    },
+    "govulncheck": {
+      "anyArgs": true
+    },
+    "grep": {
+      "anyArgs": true
+    },
+    "head": {
+      "anyArgs": true
+    },
+    "jj": {
+      "subcommands": [
+        "diff",
+        "evolog",
+        "interdiff",
+        "log",
+        "root",
+        "show",
+        "st",
+        "status",
+        "version"
+      ]
+    },
+    "jq": {
+      "anyArgs": true
+    },
+    "rumdl": {
+      "subcommands": ["check", "check-assets", "rule", "version"]
+    },
+    "shellcheck": {
+      "anyArgs": true
+    },
+    "tail": {
+      "anyArgs": true
+    },
+    "terraform": {
+      "subcommands": ["graph", "output", "show", "validate", "version"]
+    },
+    "tflint": {
+      "anyArgs": true
+    },
+    "tofu": {
+      "subcommands": ["graph", "output", "show", "validate", "version"]
+    },
+    "tr": {
+      "anyArgs": true
+    },
+    "wc": {
+      "anyArgs": true
+    }
+  }
+}
