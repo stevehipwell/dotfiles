@@ -2,8 +2,11 @@
 set -euo pipefail
 IFS=$'\n\t'
 
-copilot_dir="${COPILOT_HOME:-${HOME}/.copilot}"
-config_file="${copilot_dir%/}/tool-policy.json"
+if [[ -z "${COPILOT_HOME:-}" ]]; then
+  exit 1
+fi
+
+config_file="${COPILOT_HOME%/}/tool-policy.json"
 
 SEGMENTS=()
 WORDS=()

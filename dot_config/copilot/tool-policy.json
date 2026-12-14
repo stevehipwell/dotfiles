@@ -1,5 +1,5 @@
 {
-  "allowTools": ["glob", "grep", "view"],
+  "allowTools": ["file", "glob", "grep", "view"],
   "allowCommands": {
     "cat": {
       "anyArgs": true
@@ -16,6 +16,9 @@
       ]
     },
     "cut": {
+      "anyArgs": true
+    },
+    "echo": {
       "anyArgs": true
     },
     "file": {

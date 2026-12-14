@@ -179,12 +179,11 @@ function Split-SegmentTokens {
     return ,$tokens
 }
 
-$copilotDir = if (-not [string]::IsNullOrWhiteSpace($env:COPILOT_HOME)) {
-    $env:COPILOT_HOME.TrimEnd('\', '/')
-} else {
-    Join-Path $HOME '.copilot'
+if ([string]::IsNullOrWhiteSpace($env:COPILOT_HOME)) {
+    exit 1
 }
-$configPath = Join-Path $copilotDir 'tool-policy.json'
+
+$configPath = Join-Path $env:COPILOT_HOME.TrimEnd('\', '/') 'tool-policy.json'
 
 if (-not (Test-Path -LiteralPath $configPath)) {
     exit 1

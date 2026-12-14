@@ -15,20 +15,22 @@
   ],
   "autoTier": "intelligence",
   "fusionTier": "high",
+{{- if .fullLinux }}
   "hooks": {
     "preToolUse": [
       {
         "type": "command",
         "bash": "~/.config/copilot/hooks/tool-policy.sh",
-        "powershell": "~/.config/copilot/hooks/tool-policy.ps1",
+        "powershell": "pwsh -NoProfile -ExecutionPolicy Bypass -File ~/.config/copilot/hooks/tool-policy.ps1",
         "timeoutSec": 5
       }
     ]
   },
+{{- end }}
   "model": "auto",
   "programmaticToolCalling": true,
   "sandbox": {
-    "enabled": true,
+    "enabled": {{ if .fullLinux }}true{{ else }}false{{ end }},
     "addCurrentWorkingDirectory": true,
     "sandboxMcpServers": false,
     "sandboxLspServers": false,

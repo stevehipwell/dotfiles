@@ -17,6 +17,7 @@ shell = ["sh", "-c"]
 shell_strict = "set -eu;"
 {{- end }}
 projectsPath = {{ $projectsPath | quote }}
+fullLinux = {{ and (eq .chezmoi.os "linux") (not (.chezmoi.kernel.osrelease | lower | contains "microsoft")) }}
 wsl = {{ and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
 
 [data.work]
