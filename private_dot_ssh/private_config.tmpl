@@ -6,7 +6,7 @@ Host *
   IdentitiesOnly yes
   IdentityFile {{ .key }}
 {{- else -}}
-{{ if .wsl -}}
+{{- if eq .chezmoi.os "windows" }}
 Host wsl
   HostName 127.0.0.1
   Port 2222
