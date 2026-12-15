@@ -10,7 +10,7 @@ Host *
 Host wsl
   HostName 127.0.0.1
   Port 2222
-  User {{ .chezmoi.username }}
+  User {{ .chezmoi.username | splitList "\\" | last }}
 
 {{ end -}}
 Host lnrisk.github.com
