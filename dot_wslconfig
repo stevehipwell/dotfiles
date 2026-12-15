@@ -2,6 +2,7 @@
 networkingMode=mirrored
 dnsTunneling=true
 autoProxy=true
+vmIdleTimeout=-1
 
 [experimental]
 hostAddressLoopback=true

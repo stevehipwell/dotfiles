@@ -7,6 +7,7 @@ Host *
   IdentityFile {{ .key }}
 {{- else -}}
 {{- if eq .chezmoi.os "windows" }}
+Match host wsl exec 'wsl -- sh -c "until systemctl is-active --quiet sshd; do sleep 0.1; done"'
 Host wsl
   HostName 127.0.0.1
   Port 2222
