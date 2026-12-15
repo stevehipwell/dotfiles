@@ -8,12 +8,15 @@
 
 ## CLI & Environment
 
+- Prefer terminal-based workflows. Use command-line tools when practical, and suggest a browser or GUI only when it is required or offers a clear advantage.
 - Run commands non-interactively; avoid pagers (`--no-pager`) and interactive prompts.
 - Prefer `rg` for text search, `fd` for file discovery, and `gh` for GitHub interactions.
 - Use repo-configured task runners (`just`, `make`) and version shims (`mise`) when present.
 
 ## Engineering & Verification
 
+- Do not modify code or other project files unless I explicitly request or approve changes. For questions and investigations, explain findings and propose changes without applying them.
+- Before making requested changes, briefly explain what you intend to change and why. Afterward, explain the rationale, verification performed, and any material tradeoffs or limitations.
 - Format and lint changes using the repo's existing tooling (`golangci-lint fmt`, `tofu fmt` / `terraform fmt`, `tflint`, etc.) before finishing.
 - Run targeted tests covering modified behavior and verify third-party APIs against local dependencies or official docs rather than guessing.
 - Keep diffs minimal and scoped to the task; avoid unsolicited refactoring or new dependencies.
