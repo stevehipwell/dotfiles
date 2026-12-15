@@ -1,9 +1,18 @@
-{{- if not .work.enabled -}}
+Include "~/.config/rex/ssh_config"
+
+{{ if not .work.enabled -}}
 Host *
   AddKeysToAgent yes
   IdentitiesOnly yes
   IdentityFile {{ .key }}
 {{- else -}}
+{{ if .wsl -}}
+Host wsl
+  HostName 127.0.0.1
+  Port 2222
+  User {{ .chezmoi.username }}
+
+{{ end -}}
 Host lnrisk.github.com
   HostName github.com
   AddKeysToAgent yes
