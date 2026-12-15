@@ -1,6 +1,13 @@
+local function format_session_id(id)
+  if not id:match("^session:") then
+    return "session:" .. id
+  end
+  return id
+end
+
 rex.action{
-  name = "project_session",
-  title = "Open Project Session",
+  name = "new_dev",
+  title = "Create Development Session",
   args = { dir = "string", name = "string?" },
   run = function(ctx, args)
     -- Expand a leading "~" if the shell passed the path unexpanded
@@ -17,14 +24,13 @@ rex.action{
       or dir:match("([^/]+)$")
       or "project"
 
-    -- Reuse and switch to an existing session if the label already exists
+    -- Return the existing session ID if a session with this label already exists
     local list, list_err = rex.call("session.list")
     if list_err ~= nil then error(list_err, 0) end
 
     for _, s in ipairs(list.sessions or {}) do
       if s.label == label then
-        rex.client.queue("session.select", { session_id = s.session_id })
-        return { session_id = s.session_id, created = false }
+        return format_session_id(s.session_id)
       end
     end
 
@@ -60,7 +66,6 @@ rex.action{
     })
     if err ~= nil then error(err, 0) end
 
-    -- rex.client.queue("session.select", { session_id = created.session_id })
-    return { session_id = created.session_id, created = true }
+    return format_session_id(created.session_id)
   end,
 }
