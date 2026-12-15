@@ -28,7 +28,7 @@ rex.action{
       end
     end
 
-    -- 60% left primary pane; right side split 50/50 top and bottom
+    -- 65% left primary pane; right side split 50/50 top and bottom
     local shell = "com.superlogical.terminal.shell"
     local layout = rex.layout.horizontal(
       0.65,
@@ -60,7 +60,7 @@ rex.action{
     })
     if err ~= nil then error(err, 0) end
 
-    rex.client.queue("session.select", { session_id = created.session_id })
+    -- rex.client.queue("session.select", { session_id = created.session_id })
     return { session_id = created.session_id, created = true }
   end,
 }
