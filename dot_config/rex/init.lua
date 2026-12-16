@@ -5,7 +5,11 @@ local function format_session_id(id)
   return id
 end
 
-rex.action{
+rex.set("resume.trust.mitos", {
+  command = { "ms", "--resume-session", rex.match.uuid },
+})
+
+rex.action {
   name = "new_dev",
   title = "Create Development Session",
   args = { dir = "string", name = "string?" },
@@ -21,8 +25,8 @@ rex.action{
 
     -- Default the session label to the directory's basename unless overridden
     local label = (args.name and args.name ~= "") and args.name
-      or dir:match("([^/]+)$")
-      or "project"
+        or dir:match("([^/]+)$")
+        or "project"
 
     -- Return the existing session ID if a session with this label already exists
     local list, list_err = rex.call("session.list")
@@ -38,19 +42,19 @@ rex.action{
     local shell = "com.superlogical.terminal.shell"
     local layout = rex.layout.horizontal(
       0.65,
-      rex.layout.block{
+      rex.layout.block {
         flavor = shell,
         options = { cwd = dir, command = { "ms", "." } },
       },
       rex.layout.vertical(
         0.5,
-        rex.layout.block{
+        rex.layout.block {
           flavor = shell,
           options = { cwd = dir, command = { "copilot" } },
         },
-        rex.layout.block{
+        rex.layout.block {
           flavor = shell,
-          options = { cwd = dir },
+          options = { cwd = dir, command = { "zsh" } },
         }
       )
     )
