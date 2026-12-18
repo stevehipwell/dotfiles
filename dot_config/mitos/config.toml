@@ -51,6 +51,9 @@ wrap-indicator = "↪"
 [editor.whitespace]
 render = "all"
 
+[editor.inline-completion]
+auto-trigger = true
+
 [keys.normal]
 C-s = ":write"  # save without leaving normal mode
 
@@ -64,9 +67,9 @@ S = ":write-all"  # save all buffers
 C-s = ["normal_mode", ":write"]  # save from insert mode
 C-y = "inline_completion_accept"
 C-e = "inline_completion_dismiss"
-C-g = "inline_completion_trigger"
-A-n = "inline_completion_next"
-A-p = "inline_completion_previous"
+C-space = "inline_completion_trigger"
+C-n = "inline_completion_next"
+C-p = "inline_completion_previous"
 
 [terminal]
 true-color = true

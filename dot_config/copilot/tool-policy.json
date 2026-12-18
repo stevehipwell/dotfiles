@@ -72,6 +72,12 @@
     "jq": {
       "anyArgs": true
     },
+    "printf": {
+      "anyArgs": true
+    },
+    "rg": {
+      "anyArgs": true
+    },
     "rumdl": {
       "subcommands": ["check", "check-assets", "rule", "version"]
     },
