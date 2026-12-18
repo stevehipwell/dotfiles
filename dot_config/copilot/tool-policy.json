@@ -72,6 +72,9 @@
     "jq": {
       "anyArgs": true
     },
+    "ls": {
+      "anyArgs": true
+    },
     "printf": {
       "anyArgs": true
     },
